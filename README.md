@@ -54,6 +54,14 @@ The IR sensors and LCD logic run from 3V3 in this build.
 | `POST /open?car=1` | Open for one car, like an arriving car |
 | `POST /close` | Close the gate (409 if a car is at a gate sensor) |
 
+## Test the website without the board
+
+```
+python tools/mock_board.py
+```
+
+Open http://127.0.0.1:8765. The mock answers the same requests as the firmware. Add or remove a car in a bay with http://127.0.0.1:8765/sim?slot=2.
+
 ## Repository layout
 
 | Folder | Contents |
@@ -61,6 +69,7 @@ The IR sensors and LCD logic run from 3V3 in this build.
 | `firmware/` | Arduino sketch for the ESP32-S3 |
 | `website/` | The booking and control website |
 | `docs/` | Project report |
+| `tools/` | `mock_board.py`, a pretend board for testing the website without hardware |
 | `poster/` | Project showcase poster (A3, PDF and PNG) |
 | `portfolio/` | Portfolio pages for the team |
 
